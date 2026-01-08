@@ -1,0 +1,53 @@
+
+.card{
+    width: 100%;
+    box-shadow:  10px 10px 8px rgb(60, 3, 113);
+
+}
+
+.movieCard{
+    height: 300px;
+    overflow: hidden;
+}
+
+.movieCard img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.titleInfo{
+    position:absolute;
+    left:0;
+    bottom: 0;
+    background: rgb(81, 55, 121);
+    width:100%;
+    padding: 15px;
+    color: #fff;
+}
+
+.overview{
+    position:absolute;
+    top: 30%;
+    left:0;
+    width: 100%;
+    height: 47.5%;
+    overflow-y: auto;
+    background: #fff;
+    padding: 20px;
+    transform: scale(0);
+    opacity: 0;
+    transition: all .4s ease-in-out;
+}
+
+.movieCard:is(:hover) .overview{
+    transform: scale(1);
+    opacity: 0.6;
+}
+
+.titleInfo h2{
+    height: 40px;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}

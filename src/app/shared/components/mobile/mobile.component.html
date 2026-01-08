@@ -1,0 +1,45 @@
+<div class="card mb-3">
+    <div [ngClass]="{
+                    noProd : !mobiledata.isAvailable
+                }">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <img [src]="mobiledata.image || 'no Image'" class="img-fluid" alt="mobile image">
+                </div>
+
+
+
+
+
+                <div class="col-md-7">
+                    <h3> BRAND :- {{mobiledata.brand}}
+                        <h4 class="badge" [ngClass]="{
+                    'bg-success': mobiledata.rating >= 3,
+                    'bg-warning': mobiledata.rating >=2 && mobiledata.rating<3,
+                    'bg-danger': mobiledata.rating <2
+                }">
+                            {{mobiledata.rating}}
+                        </h4>
+                    </h3>
+
+                    <h4 class="text-alert-danger">Features</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item" *ngFor="let feature of mobiledata.features">
+                            {{feature}}
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h3>$ {{(mobiledata.price - mobiledata.price*.15) | currency:'INR'}}</h3>
+                    <small>
+                        {{mobiledata.price}}
+                    </small>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <button class="btn btn-primary mr-2">Add to cart</button>
+                    <button class="btn btn-danger"> Buy Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
